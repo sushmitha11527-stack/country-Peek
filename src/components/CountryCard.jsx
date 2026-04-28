@@ -1,36 +1,19 @@
-import { Link } from 'react-router-dom'
+import { useNavigate } from "react-router-dom";
 
 function CountryCard({ country }) {
-  const { name, flags, population, region, capital, cca3 } = country
+  const navigate = useNavigate();
 
   return (
-    <Link to={`/country/${cca3}`} className="card">
-      <img
-        src={flags.svg}
-        alt={`Flag of ${name.common}`}
-        className="card__flag"
-      />
-
-      <div className="card__body">
-        <h3 className="card__name">{name.common}</h3>
-
-        <p>
-          <span>Population: </span>
-          {population.toLocaleString()}
-        </p>
-
-        <p>
-          <span>Region: </span>
-          {region}
-        </p>
-
-        <p>
-          <span>Capital: </span>
-          {capital?.[0] ?? 'N/A'}
-        </p>
-      </div>
-    </Link>
-  )
+    <div
+      className="card"
+      onClick={() => navigate(`/country/${country.cca3}`)}
+    >
+      <img src={country.flags.png} alt={country.name.common} />
+      <h3>{country.name.common}</h3>
+      <p><strong>Region:</strong> {country.region}</p>
+      <p><strong>Population:</strong> {country.population.toLocaleString()}</p>
+    </div>
+  );
 }
 
-export default CountryCard
+export default CountryCard;
