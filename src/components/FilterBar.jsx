@@ -1,22 +1,20 @@
-function FilterBar({ region, onRegionChange, sortBy, onSortChange }) {
+function FilterBar({ setRegion, setSort }) {
   return (
-    <div className="filter-bar">
-      <select value={region} onChange={(e) => onRegionChange(e.target.value)}>
-        <option value="All">All Regions</option>
-        <option value="Africa">Africa</option>
-        <option value="Americas">Americas</option>
+    <div>
+      <select onChange={(e) => setRegion(e.target.value)}>
+        <option value="">All Regions</option>
         <option value="Asia">Asia</option>
         <option value="Europe">Europe</option>
-        <option value="Oceania">Oceania</option>
+        <option value="Africa">Africa</option>
       </select>
 
-      <select value={sortBy} onChange={(e) => onSortChange(e.target.value)}>
+      <select onChange={(e) => setSort(e.target.value)}>
         <option value="">Sort By</option>
-        <option value="name">Name (A–Z)</option>
+        <option value="name">Name</option>
         <option value="population">Population</option>
       </select>
     </div>
-  );
+  )
 }
 
-export default FilterBar;
+export default FilterBar

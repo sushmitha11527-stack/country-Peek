@@ -1,64 +1,49 @@
-import { useState } from "react";
-import FilterBar from "../components/FilterBar";
-import CountryCard from "../components/CountryCard";
-import SearchBar from "../components/SearchBar";
+import { useState } from "react"
+import useCountry from "../hooks/useCountry"
+import CountryCard from "../components/CountryCard"
+import SearchBar from "../components/SearchBar"
+import FilterBar from "../components/FilterBar"
+import Loader from "../components/Loader"
 
 function Home() {
-  const [countries, setCountries] = useState([]);
-  const [region, setRegion] = useState("All");
-  const [sortBy, setSortBy] = useState("");
+  const { countries, loading } = useCountry()
 
-  async function handleSearch(query) {
-    if (!query) {
-      setCountries([]);
-      return;
-    }
+  const [search, setSearch] = useState("")
+  const [region, setRegion] = useState("")
+  const [sort, setSort] = useState("")
 
-    try {
-      const res = await fetch(
-        `https://restcountries.com/v3.1/name/${query}`
-      );
-      const data = await res.json();
-      setCountries(Array.isArray(data) ? data : []);
-    } catch {
-      setCountries([]);
-    }
-  }
+  const filtered = countries
+    .filter((c) =>
+      c.name.common.toLowerCase().includes(search.toLowerCase())
+    )
+    .filter((c) => (region ? c.region === region : true))
 
-  const displayed = [...countries]
-    .filter((c) => region === "All" || c.region === region)
-    .sort((a, b) => {
-      if (sortBy === "name") {
-        return a.name.common.localeCompare(b.name.common);
-      }
-      if (sortBy === "population") {
-        return b.population - a.population;
-      }
-      return 0;
-    });
+  const sorted = [...filtered].sort((a, b) => {
+    if (sort === "name") return a.name.common.localeCompare(b.name.common)
+    if (sort === "population") return b.population - a.population
+    return 0
+  })
+
+  if (loading) return <Loader />
 
   return (
-    <div className="home">
-      <SearchBar onSearch={handleSearch} />
+    <div className="container">
+      <div className="controls">
+        <SearchBar search={search} setSearch={setSearch} />
+        <FilterBar setRegion={setRegion} setSort={setSort} />
+      </div>
 
-      <FilterBar
-        region={region}
-        onRegionChange={setRegion}
-        sortBy={sortBy}
-        onSortChange={setSortBy}
-      />
-
-      <div className="cards-grid">
-  {displayed.length > 0 ? (
-    displayed.map((country) => (
-      <CountryCard key={country.cca3} country={country} />
-    ))
-  ) : (
-    <p>No countries found</p>
-  )}
-</div>
+      {sorted.length === 0 ? (
+        <h2 className="empty">No countries found</h2>
+      ) : (
+        <div className="grid">
+          {sorted.map((c) => (
+            <CountryCard key={c.cca3} country={c} />
+          ))}
+        </div>
+      )}
     </div>
-  );
+  )
 }
 
-export default Home;
+export default Home

@@ -1,47 +1,63 @@
-.cards-grid {
+.container {
+  padding: 20px 40px;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+input, select {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 2rem;
-  padding: 2rem;
+  gap: 20px;
 }
 
 .card {
-  display: block;
   background: white;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-  text-decoration: none;
-  color: inherit;
-  transition: 0.2s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
-}
-
-.card__flag {
+.card__img {
   width: 100%;
-  height: 160px;
+  height: 140px;
   object-fit: cover;
 }
 
 .card__body {
-  padding: 1rem;
+  padding: 15px;
 }
 
-.card__name {
-  font-weight: bold;
-  margin-bottom: 0.5rem;
+.fav-btn {
+  margin-top: 10px;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
 }
 
-.home__status {
+.fav-btn--saved {
+  background: crimson;
+  color: white;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+  background: white;
+}
+
+.empty, .empty-state {
   text-align: center;
-  padding: 2rem;
-  color: #666;
-}
-
-.home__status--error {
-  color: red;
+  margin-top: 50px;
 }

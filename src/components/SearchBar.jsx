@@ -1,13 +1,11 @@
-function SearchBar({ onSearch }) {
+function SearchBar({ search, setSearch }) {
   return (
-    <div className="search-bar">
-      <input
-        type="text"
-        placeholder="Search for a country..."
-        onChange={(e) => onSearch(e.target.value)}
-      />
-    </div>
-  );
+    <input
+      placeholder="Search for a country..."
+      value={search}
+      onChange={(e) => setSearch(e.target.value)}
+    />
+  )
 }
 
-export default SearchBar;
+export default SearchBar
